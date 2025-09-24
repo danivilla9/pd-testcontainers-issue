@@ -16,7 +16,7 @@ This project reproduces the networking issue reported in Podman Desktop where co
 ## Prerequisites
 
 Ensure you have the following installed:
-- Java 11 or higher
+- Java 21
 - Maven 3.6+
 - Podman (via Fedora repos)
 - Podman Desktop (via Flatpak)

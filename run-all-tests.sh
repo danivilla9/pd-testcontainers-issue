@@ -12,12 +12,13 @@ if ! command -v mvn &> /dev/null; then
     exit 1
 fi
 
-echo "Configuring Testcontainers to use Podman (rootful socket)..."
-export DOCKER_HOST="unix:///run/podman/podman.sock"
-export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE="/run/podman/podman.sock"
+echo "Configuring Testcontainers to use Podman (rootless socket)..."
+# export DOCKER_HOST="unix:///run/podman/podman.sock"
+export DOCKER_HOST="unix:///run/user/4216409/podman/podman.sock"
+export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE="/run/user/4216409/podman/podman.sock"
 export TESTCONTAINERS_RYUK_DISABLED=true
 
-echo "Using DOCKER_HOST: $DOCKER_HOST (rootful socket)"
+echo "Using DOCKER_HOST: $DOCKER_HOST (rootless socket)"
 echo
 
 echo "Building the project..."
